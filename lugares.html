@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lugares - Mis Favoritos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="lugares.html">Lugares</a>
+    <a href="index.html?cargar=rutas">Rutas en Moto</a>
+    <a href="contacto.html">Contacto</a>
+    
+</nav>
+
+<main id="mainContent">
+    <h1>Lugares increíbles</h1>
+    <div id="galleryContainer" class="grid-gallery"></div>
+</main>
+
+<script>
+const lugares = [
+    {
+        url: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&h=400&fit=crop",
+        desc: "Paisaje del Eje Cafetero colombiano"
+    },
+    {
+        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop",
+        desc: "Playas del Caribe colombiano"
+    },
+    {
+        url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop",
+        desc: "Montañas ideales para rutas en moto"
+    },
+    {
+        url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&h=400&fit=crop",
+        desc: "Valles panorámicos"
+    },
+    {
+        url: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop",
+        desc: "Lagos espectaculares"
+    }
+];
+
+const container = document.getElementById("galleryContainer");
+
+let html = "";
+
+lugares.forEach(img => {
+    html += `
+        <div class="gallery-card">
+            <img 
+                src="${img.url}" 
+                alt="${img.desc}" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://via.placeholder.com/600x400?text=Imagen+no+disponible';">
+            <p>${img.desc}</p>
+        </div>
+    `;
+});
+
+// Insertar el contenido generado dentro del contenedor real
+container.innerHTML = html;
+</script>
+
+</body>
+</html>
